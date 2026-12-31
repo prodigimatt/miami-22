@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miami ’22 • Trent Sherfield | Prodigi Visuals</title>
+<style>
+@font-face{font-family:Anton;src:url(Anton.ttf)}
+*{box-sizing:border-box}
+body{margin:0;font:15px Arial,sans-serif;color:#101c21;background:#fafaf8}
+button,select,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+header{height:77svh;min-height:510px;position:relative;background:linear-gradient(90deg,#051519dc,transparent 80%),linear-gradient(0deg,#01131670,transparent 65%),url(cover.jpg) center 40% /cover;color:white;padding:4vw;display:flex;flex-direction:column;justify-content:space-between}
+.brand,small,.cta{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+.brand{font-size:14px;font-style:italic;letter-spacing:1px}
+.brand:before{content:"";width:25px;height:20px;background:repeating-linear-gradient(90deg,#ff753c 0 6px,transparent 6px 9px);transform:skew(-22deg)}
+small:before{content:"";width:42px;height:3px;background:#47e4d4}
+h1{font:normal min(10vw,16vh)/1.04 Anton;margin:22px 0 28px;text-transform:uppercase;transform:skew(-7deg);width:fit-content;padding-left:.06em}
+.cta{width:fit-content;padding:15px 21px;background:#fff;color:#102226;font-size:11px;letter-spacing:1.2px;gap:24px}
+.cta:hover{background:#6ae4d8}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;vertical-align:middle}
+nav{background:#fafaf8;display:flex;gap:12px;align-items:center;padding:20px 3vw;position:sticky;top:0;z-index:2;border-bottom:1px solid #ddd}
+nav strong{font:26px Anton;text-transform:uppercase;margin-right:auto}
+nav button,select{border:1px solid #ccc;border-radius:4px;padding:10px 13px;height:42px;font-size:14px}
+nav button[aria-pressed=true],nav button:hover{background:#073d40;color:white}
+main{padding:0 2vw 6vw}
+h2{font-size:14px;display:flex;align-items:center;gap:14px;margin:26px 1vw 16px}
+h2 span{font-size:12px;color:#667479;font-weight:400}
+.row{display:flex;gap:6px;margin-bottom:6px}
+.tile{position:relative;min-width:0}
+.view,.view img{width:100%;height:100%;display:block;padding:0;object-fit:cover;background:#e1e5e4}
+.view:hover{opacity:.92}
+.heart{position:absolute;right:7px;top:7px;border-radius:50%;background:#00141970;color:white;width:37px;height:37px}
+[aria-pressed=true] svg{fill:#ff723e;stroke:#ff723e}
+dialog{padding:0;border:none;background:#091113;color:white;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:64px minmax(0,1fr) 55px}
+body:has(dialog[open]){overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 16px;font-size:14px}
+.bar button,.bar a,.step{padding:10px}
+#counter{margin-right:auto}
+#large{width:100%;height:100%;object-fit:contain}
+.step{position:absolute;top:50%;transform:translateY(-50%);background:#06151888;border-radius:50%;width:46px;height:46px}
+#next{right:1vw}#prev{left:1vw}
+footer{text-align:center;padding:32px}
+@media(max-width:700px){
+header{padding:26px 6vw 40px;height:71svh;min-height:440px;background-position:62% center}
+h1{font-size:17vw}
+nav{padding:12px 3vw;gap:6px}
+nav strong{font-size:19px}
+nav button,select{padding:7px;font-size:13px}
+.label{display:none}
+.row{gap:3px;margin-bottom:3px}
+.bar{gap:3px}
+}
+
+h1{color:#008e97;font-size:min(12vw,17vh);-webkit-text-stroke:.024em white;paint-order:stroke fill;filter:drop-shadow(0 4px 6px #001a29aa);line-height:1.12}
+h1 span{display:block;color:white;-webkit-text-stroke:.055em #005778;position:relative;margin-left:.03em}
+h1 span:before{content:"’22";position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.105em #fc4c02}
+@media(max-width:700px){h1{font-size:min(21vw,11svh)}}
+</style>
+<svg style="display:none"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol></svg>
+<header id="top"><div class="brand">Prodigi Visuals</div><div>
+<small>Trent Sherfield</small>
+<h1>Miami <span>’22</span></h1>
+<a class="cta" href="#gallery">View gallery <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</div></header>
+<nav id="gallery"><strong id="total"></strong><select id="date" aria-label="Filter by shoot date"><option value="">All dates</option></select>
+<button id="saved" aria-label="Show favorites" aria-pressed="false"><svg><use href="#heart"/></svg> <span class="label">Favorites</span> <span id="number"></span></button></nav>
+<main></main><footer><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Photo viewer"><div class="bar"><span id="counter"></span><button id="save" aria-label="Favorite photo"><svg><use href="#heart"/></svg></button><a id="download" aria-label="Download original"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> <span class="label">Original</span></a><button id="closeViewer" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<img id="large" alt=""><div class="bar" id="caption"></div>
+<button class="step" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8"/></svg></button>
+<button class="step" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button></dialog>
+<script src="data.js"></script><script src="gallery.js"></script></html>
