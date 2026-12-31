@@ -6,6 +6,7 @@ const dates=[...new Set(items.map(day))]
 dates.forEach(d=>date.add(new Option(d,d)))
 let fav=new Set(),only=false,list=[],pos=0
 try{fav=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+for(const id of fav)if(!photos.some(p=>p[0]===id))fav.delete(id)
 function render(){
  list=items.filter(p=>(!date.value||day(p)==date.value)&&(!only||fav.has(p[0])))
  $('#total').textContent=list.length+' photo'+(list.length==1?'':'s')
