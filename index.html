@@ -53,6 +53,21 @@ h1{color:#008e97;font-size:min(12vw,17vh);-webkit-text-stroke:.024em white;paint
 h1 span{display:block;color:white;-webkit-text-stroke:.055em #005778;position:relative;margin-left:.03em}
 h1 span:before{content:"’22";position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.105em #fc4c02}
 @media(max-width:700px){h1{font-size:min(21vw,11svh)}}
+
+nav{display:block;padding:0 3vw;box-shadow:0 2px 6px #00000006}
+.tools,.downloadAll,#saved,#dates{display:flex;align-items:center}
+.tools{gap:13px;padding:14px 0;border-bottom:1px solid #1022261a}
+.downloadAll{background:#006e75;color:white;gap:10px;padding:12px 18px;border-radius:4px;font-weight:bold;font-size:14px}
+.downloadAll:hover{background:#06454b}
+.size{font-size:12px;color:#52676b}
+#saved{margin-left:auto;gap:7px;border:none}
+#dates{justify-content:space-between;gap:3px;flex-wrap:wrap;padding:6px 0}
+#dates button{flex:auto;border:0;border-radius:0;white-space:nowrap;font-weight:600;color:#486064;padding:0 9px;background:none;border-bottom:3px solid transparent}
+#dates button:hover{color:#006f78;background:#eef5f4}
+#dates button[aria-selected=true]{color:#006e75;border-color:#ef541a}
+main{padding-top:10px}
+@media(max-width:850px){#dates{display:grid;grid-template-columns:repeat(7,1fr)}#dates button{padding:0;height:36px;font-size:12px}}
+@media(max-width:540px){.size{display:none}.tools{padding:9px 0}.downloadAll{padding:10px 12px;font-size:13px}#dates{grid-template-columns:repeat(5,1fr)}#dates button{font-size:13px}}
 </style>
 <svg style="display:none"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol></svg>
 <header id="top"><div class="brand">Prodigi Visuals</div><div>
@@ -60,11 +75,13 @@ h1 span:before{content:"’22";position:absolute;inset:0;z-index:-1;-webkit-text
 <h1>Miami <span>’22</span></h1>
 <a class="cta" href="#gallery">View gallery <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
 </div></header>
-<nav id="gallery"><strong id="total"></strong><select id="date" aria-label="Filter by shoot date"><option value="">All dates</option></select>
-<button id="saved" aria-label="Show favorites" aria-pressed="false"><svg><use href="#heart"/></svg> <span class="label">Favorites</span> <span id="number"></span></button></nav>
-<main></main><footer><a href="#top">Back to top ↑</a></footer>
+<nav id="gallery" aria-label="Gallery controls">
+<div class="tools"><a class="downloadAll" href="https://github.com/prodigimatt/miami-22/releases/download/gallery-zip/Miami-22.zip" download><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Download all</a><span class="size">Web size · 270 MB</span>
+<button id="saved" aria-label="Show favorites" aria-pressed="false"><svg><use href="#heart"/></svg> Favorites <span id="number"></span></button></div>
+<div id="dates" role="tablist" aria-label="Shoot dates"></div></nav>
+<main id="panel" role="tabpanel"></main><footer><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Photo viewer"><div class="bar"><span id="counter"></span><button id="save" aria-label="Favorite photo"><svg><use href="#heart"/></svg></button><a id="download" aria-label="Download original"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> <span class="label">Original</span></a><button id="closeViewer" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
 <img id="large" alt=""><div class="bar" id="caption"></div>
 <button class="step" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8"/></svg></button>
 <button class="step" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button></dialog>
-<script src="data.js"></script><script src="gallery.js"></script></html>
+<script src="data.js?v=3"></script><script src="gallery.js?v=3"></script></html>

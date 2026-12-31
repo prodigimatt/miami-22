@@ -1,22 +1,40 @@
-const $=s=>document.querySelector(s), grid=$('main'), modal=$('dialog'), date=$('#date')
+const $=s=>document.querySelector(s), grid=$('main'), modal=$('dialog'), tabs=$('#dates')
 const key='prodigi-miami-2022', day=p=>(p[1]=='Nov'?'November':p[1])+' '+p[2]
 const stamp=p=>Date.parse(day(p)+', 2022')
 const items=[...photos].sort((a,b)=>stamp(a)-stamp(b)||a[3].localeCompare(b[3]))
 const dates=[...new Set(items.map(day))]
-dates.forEach(d=>date.add(new Option(d,d)))
+let current=0
+dates.forEach((d,i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=d.slice(0,3)+' '+d.split(' ')[1]
+ btn.id='day'+i
+ btn.setAttribute('role','tab')
+ btn.setAttribute('aria-controls','panel')
+ btn.setAttribute('aria-label',d+', 2022')
+ btn.onclick=()=>{current=i;only=false;filter()}
+ btn.onkeydown=e=>{
+  const to={ArrowRight:(i+1)%dates.length,ArrowLeft:(i+dates.length-1)%dates.length,Home:0,End:dates.length-1}[e.key]
+  if(to!==undefined){e.preventDefault();tabs.children[to].focus();tabs.children[to].click()}
+ }
+ tabs.append(btn)
+})
 let fav=new Set(),only=false,list=[],pos=0
 try{fav=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 for(const id of fav)if(!photos.some(p=>p[0]===id))fav.delete(id)
 function render(){
- list=items.filter(p=>(!date.value||day(p)==date.value)&&(!only||fav.has(p[0])))
- $('#total').textContent=list.length+' photo'+(list.length==1?'':'s')
+ list=items.filter(p=>only?fav.has(p[0]):day(p)===dates[current])
+ Array.from(tabs.children).forEach((btn,i)=>{
+  btn.setAttribute('aria-selected',!only&&i===current)
+  btn.tabIndex=i===current?0:-1
+ })
+ grid.setAttribute('aria-labelledby',only?'saved':'day'+current)
  $('#number').textContent=fav.size
  $('#saved').setAttribute('aria-pressed',only)
  let html=''
  for(const d of dates){
   const group=list.filter(p=>day(p)==d)
   if(!group.length)continue
-  html+='<h2>'+d+', 2022 <span>'+group.length+'</span></h2>'
+  if(only)html+='<h2>'+d+', 2022</h2>'
   let row=[],ratio=0
   const target=innerWidth<700?1.52:Math.max(2.6,Math.min(6,innerWidth/350))
   for(const p of group){
@@ -33,7 +51,7 @@ function render(){
  grid.innerHTML=html||'<p>Choose the heart on a photo to save it here. Favorites stay in this browser.</p>'
 }
 function filter(){render();$('#gallery').scrollIntoView()}
-date.onchange=filter
+
 $('#saved').onclick=()=>{only=!only;filter()}
 function toggle(id){
  fav.has(id)?fav.delete(id):fav.add(id)
