@@ -61,13 +61,30 @@ nav{display:block;padding:0 3vw;box-shadow:0 2px 6px #00000006}
 .downloadAll:hover{background:#06454b}
 .size{font-size:12px;color:#52676b}
 #saved{margin-left:auto;gap:7px;border:none}
-#dates{justify-content:space-between;gap:3px;flex-wrap:wrap;padding:6px 0}
-#dates button{flex:auto;border:0;border-radius:0;white-space:nowrap;font-weight:600;color:#486064;padding:0 9px;background:none;border-bottom:3px solid transparent}
-#dates button:hover{color:#006f78;background:#eef5f4}
-#dates button[aria-selected=true]{color:#006e75;border-color:#ef541a}
-main{padding-top:10px}
-@media(max-width:850px){#dates{display:grid;grid-template-columns:repeat(7,1fr)}#dates button{padding:0;height:36px;font-size:12px}}
-@media(max-width:540px){.size{display:none}.tools{padding:9px 0}.downloadAll{padding:10px 12px;font-size:13px}#dates{grid-template-columns:repeat(5,1fr)}#dates button{font-size:13px}}
+
+body,nav{background:white;color:#003d59}
+nav{position:relative;border:none;box-shadow:none}
+.tools{border:0;padding:22px 0;gap:14px}
+.size{color:#416679}
+#saved{color:#005778}
+#saved:hover,#saved[aria-pressed=true],.downloadAll{color:white;background:#007d86}
+#heading{font:normal clamp(34px,4vw,70px)/1.2 Anton;margin:0 0 2.3vw;padding:0 0 1.8vw;border-bottom:2px solid #b2d7db;text-transform:uppercase;color:#005778}
+#dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vw}
+.card{display:flex;flex-direction:column;justify-content:end;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.31;padding:4.5%;color:white;background:#005778}
+.card img,.card:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.card:before{content:"";background:linear-gradient(transparent 36%,rgba(0,43,68,.36) 62%,rgba(0,39,60,.93));z-index:-1}
+.card:hover img{transform:scale(1.045)}
+.card:focus-visible{outline:4px solid #008e97;outline-offset:3px}
+.card b{font:normal clamp(28px,3.3vw,65px)/1.2 Anton;text-transform:uppercase}
+.card span{font-size:clamp(14px,1.65vw,28px);margin:.55em 0 .3em}
+#return{color:#00757f;font-weight:bold;display:inline-block;margin:0 0 18px}
+[hidden]{display:none!important}
+body.inside header{display:none}
+body.inside #heading{margin:0 0 10px}
+main{padding:0 3vw}
+footer a{color:#00757f;font-weight:bold}
+@media(max-width:650px){.tools{padding:14px 0}.size{display:none}#dates{grid-template-columns:1fr;gap:12px}.card{aspect-ratio:1.42}.card b{font-size:32px}.card span{font-size:16px}#heading{padding-bottom:14px;margin-bottom:16px}.downloadAll{font-size:13px;padding:11px}}
+@media(prefers-reduced-motion:reduce){.card img{transition:none}}
 </style>
 <svg style="display:none"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol></svg>
 <header id="top"><div class="brand">Prodigi Visuals</div><div>
@@ -76,12 +93,12 @@ main{padding-top:10px}
 <a class="cta" href="#gallery">View gallery <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
 </div></header>
 <nav id="gallery" aria-label="Gallery controls">
-<div class="tools"><a class="downloadAll" href="https://github.com/prodigimatt/miami-22/releases/download/gallery-zip/Miami-22.zip" download><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Download all</a><span class="size">Web size · 270 MB</span>
+<div class="tools"><a class="downloadAll" href="https://github.com/prodigimatt/miami-22/releases/download/gallery-zip/Miami-22-Gallery.zip" download><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Download all</a><span class="size">Web size · 270 MB</span>
 <button id="saved" aria-label="Show favorites" aria-pressed="false"><svg><use href="#heart"/></svg> Favorites <span id="number"></span></button></div>
-<div id="dates" role="tablist" aria-label="Shoot dates"></div></nav>
-<main id="panel" role="tabpanel"></main><footer><a href="#top">Back to top ↑</a></footer>
+<a id="return" hidden href="#gallery">← All dates</a><h2 id="heading">By date</h2><div id="dates" aria-label="Shoot dates"></div></nav>
+<main id="panel" aria-labelledby="heading"></main><footer><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Photo viewer"><div class="bar"><span id="counter"></span><button id="save" aria-label="Favorite photo"><svg><use href="#heart"/></svg></button><a id="download" aria-label="Download original"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> <span class="label">Original</span></a><button id="closeViewer" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
 <img id="large" alt=""><div class="bar" id="caption"></div>
 <button class="step" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8"/></svg></button>
 <button class="step" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button></dialog>
-<script src="data.js?v=3"></script><script src="gallery.js?v=3"></script></html>
+<script src="data.js?v=4"></script><script src="gallery.js?v=4"></script></html>
